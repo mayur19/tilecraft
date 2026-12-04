@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tilecraft</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <strong>Tilecraft</strong>
+    <span id="profile"></span>
+    <label><input type="radio" name="source" value="reference" checked> Reference raster</label>
+    <label><input type="radio" name="source" value="engine"> Engine vector tiles</label>
+    <span id="status"></span>
+  </header>
+  <canvas id="map"></canvas>
+  <div id="notice" hidden></div>
+  <script type="module" src="/dist/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "machine": "4 cores, 16 GB RAM, no GPU, local SSD",
+  "scale": "full profile: 8192 x 8192 cells, 1,917,963,189 features",
+  "rules": [
+    "A budget is met only when measured on the full profile on a 4-core machine with correct output.",
+    "Runs on smaller profiles are reported as NOT ELIGIBLE, whatever the number.",
+    "Tile latencies are measured with the mixed-zoom request log from TC-1103, warm unless stated."
+  ],
+  "budgets": [
+    {"id": "B01", "name": "generate the full world", "target": 30, "unit": "s", "direction": "max", "measure": "generator", "task": "TC-1105"},
+    {"id": "B02", "name": "feature block encode + decode", "target": 900, "unit": "MB/s", "direction": "min", "measure": "codec", "task": "TC-1106"},
+    {"id": "B03", "name": "build the feature store and spatial index", "target": 1500, "unit": "s", "direction": "max", "task": "TC-1301"},
+    {"id": "B04", "name": "tile latency p95, mixed zooms, warm", "target": 50, "unit": "ms", "direction": "max", "task": "TC-310"},
+    {"id": "B05", "name": "tile latency p99, mixed zooms, warm", "target": 120, "unit": "ms", "direction": "max", "task": "TC-310"},
+    {"id": "B06", "name": "worst low-zoom tile (z7-z9) p99", "target": 200, "unit": "ms", "direction": "max", "task": "TC-315"},
+    {"id": "B07", "name": "tile latency p95, cold cache", "target": 250, "unit": "ms", "direction": "max", "task": "TC-805"},
+    {"id": "B08", "name": "sustained throughput, 4 cores", "target": 1500, "unit": "tiles/s", "direction": "min", "task": "TC-808"},
+    {"id": "B09", "name": "edit visible in every affected tile with 200 panning clients", "target": 1000, "unit": "ms", "direction": "max", "task": "TC-901"},
+    {"id": "B10", "name": "largest encoded tile", "target": 512, "unit": "KiB", "direction": "max", "task": "TC-501"},
+    {"id": "B11", "name": "label placement for one z15 tile, p95", "target": 10, "unit": "ms", "direction": "max", "task": "TC-601"},
+    {"id": "B12", "name": "server memory while serving the full world", "target": 6144, "unit": "MiB", "direction": "max", "task": "TC-1302"}
+  ]
+}

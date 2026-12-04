@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; background: #f2efe9; color: #222; }
+header { display: flex; gap: 16px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #ddd; }
+#status { margin-left: auto; font-variant-numeric: tabular-nums; color: #555; }
+#profile { color: #777; }
+canvas { display: block; width: 100%; height: calc(100% - 41px); cursor: grab; }
+canvas:active { cursor: grabbing; }
+#notice { position: absolute; left: 50%; top: 80px; transform: translateX(-50%); background: #fff8e1; border: 1px solid #e0c060;
+          padding: 10px 14px; border-radius: 6px; max-width: 520px; }
